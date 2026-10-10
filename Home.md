@@ -18,6 +18,7 @@ just build backend=cpu   # CPU推論させる場合
 
 ```sh
 ./target/debug/mesh-llm serve --model Qwen3-8B-Q4_K_M
+./target/debug/mesh-llm serve --model Qwen3-8B-Q4_K_M --device CPU   # CPU推論させる場合
 ```
 
 ## メッシュへの参加
