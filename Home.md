@@ -11,6 +11,7 @@ cargo install just
 git clone https://github.com/jimoto-no-llm/mesh-llm.git
 cd mesh-llm
 just build
+just build backend=cpu   # CPU推論させる場合
 ```
 
 ## メッシュの起動
