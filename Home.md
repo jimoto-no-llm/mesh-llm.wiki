@@ -2,17 +2,55 @@ Welcome to the mesh-llm wiki!
 
 ## ビルド手順
 
-cargo, pnpm を使えるようにしておく
+### 前提条件
+以下のツールがインストールされている必要があります。
 
-```sh
-sudo apt update
-sudo apt install -y sccache
-cargo install just
-git clone https://github.com/jimoto-no-llm/mesh-llm.git
-cd mesh-llm
-just build
-just build backend=cpu   # CPU推論させる場合
-```
+- **必須ツール**:
+  - `just`
+  - `cmake`
+  - Rust ツールチェーン（`cargo`）
+  - `sccache`（リポジトリの Cargo 設定で必須）
+  - `patchelf`（Linux の場合：ネイティブランタイムのパッケージングに必要）
+  - `Node.js 24` + `pnpm 10` 以上（UI 開発・ビルドに必要）
+
+> [!TIP]
+> **ビルドツールの正規導入手順**
+> リポジトリのクローン後、以下のコマンドを実行することで、ピン留めされた `sccache` (0.16.0) やプラットフォームごとの推奨リンカ（Linux の場合は `mold`, `lld`, `patchelf`）を一括セットアップできます。
+> ```sh
+> just bootstrap-build-tools
+> ```
+
+> [!NOTE]
+> **sccache を利用しない場合**
+> `sccache` を導入できない環境では、Cargo 設定ファイルを書き換えるのではなく、シェルの環境変数でラッパーを解除してください。
+> ```sh
+> export RUSTC_WRAPPER=""
+> ```
+
+---
+
+### 手順
+
+1. **リポジトリのクローンと移動**
+   ```sh
+   git clone https://github.com/jimoto-no-llm/mesh-llm.git
+   cd mesh-llm
+   ```
+
+2. **依存ビルドツールのセットアップ（推奨）**
+   ```sh
+   just bootstrap-build-tools
+   ```
+
+3. **ビルドの実行**
+   ```sh
+   just
+   # または
+   just build
+   just build backend=cpu   # CPU推論させる場合
+   ```
+
+詳しくは [CONTRIBUTING.md](https://github.com/jimoto-no-llm/mesh-llm/blob/main/CONTRIBUTING.md) を見てください.
 
 ## メッシュの起動
 
