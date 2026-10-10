@@ -11,5 +11,16 @@ cargo install just
 git clone https://github.com/jimoto-no-llm/mesh-llm.git
 cd mesh-llm
 just build
+```
+
+## メッシュの起動
+
+```sh
 ./target/debug/mesh-llm serve --model Qwen3-8B-Q4_K_M
+```
+
+## メッシュへの参加
+
+```sh
+./target/debug/mesh-llm serve --join <token>
 ```
